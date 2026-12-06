@@ -77,7 +77,8 @@ Run time is about 2 minutes on CPU (single-threaded except NDT/OpenMP).
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2020/repos/APRIL-ZJU__lidar_IMU_calib
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/APRIL-ZJU__lidar_IMU_calib.git
+cd APRIL-ZJU__lidar_IMU_calib
 docker build --progress=plain -t osrr/april-zju__lidar_imu_calib:demo .
 docker run --rm --name osrr_licalib osrr/april-zju__lidar_imu_calib:demo
 # other bag / IMU: -v /bags:/bags -e BAG=/bags/Court-01.bag -e NDT_RES=1.0 -e IMU_TOPIC=/imu2/data_sync
