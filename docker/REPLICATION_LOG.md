@@ -10,17 +10,17 @@ ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/headless_calib.cpp, docker/headless.cmake, docker/licalib_headless.launch, docker/run_demo.sh, docker/fetch_data.sh
 base_image: ros:melodic-ros-base-bionic
-gpu_required: no
+gpu_required: "no"
 data: downloaded Garage-01.bag from authors' Google Drive (63 MB, baked into image at build time)
 demo: headless full LI-Calib pipeline (init, association, batch opt, 7 refinements, time-offset refinement, map save) on Garage-01 VLP-16 + /imu1/data_sync
 run_command: docker build --progress=plain -t osrr/april-zju__lidar_imu_calib:demo . && docker run --rm --name osrr_licalib osrr/april-zju__lidar_imu_calib:demo
 result: success
-result_detail: Garage-01 (297 scans, 11982 IMU samples): all 9 Ceres solves converged, LiDAR residual 0.0146->0.0074 m, p_IinL=(0.001,-0.110,-0.147) m, euler_ItoL=(0.12,-0.28,-90.89) deg, time offset 5.8 ms, |g|=9.79; RESULT: PASS in ~2 min
+result_detail: "Garage-01 (297 scans, 11982 IMU samples): all 9 Ceres solves converged, LiDAR residual 0.0146->0.0074 m, p_IinL=(0.001,-0.110,-0.147) m, euler_ItoL=(0.12,-0.28,-90.89) deg, time offset 5.8 ms, |g|=9.79; RESULT: PASS in ~2 min"
 fixes: submodules (Kontiki, Pangolin) cloned at pinned commits; Ceres 1.14.0 built from source with CMake 3.10 syntax; added undeclared ros-melodic-angles; flann/ext lz4.h clash with roslz4 fixed by symlinking system lz4 headers; headless driver executable (no Pangolin window) appended to in-image CMakeLists copy
 image_size: 2.39 GB
 build_minutes: 12
 work_minutes: 40
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
