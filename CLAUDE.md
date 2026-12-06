@@ -50,3 +50,10 @@ Files added for replication (untracked): `Dockerfile`, `.dockerignore`, `docker/
 docker build --progress=plain -t osrr/april-zju__lidar_imu_calib:demo .
 docker run --rm --name osrr_licalib osrr/april-zju__lidar_imu_calib:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/april-zju__lidar_imu_calib:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/april-zju__lidar_imu_calib:demo osrr/april-zju__lidar_imu_calib:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
